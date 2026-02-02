@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ek Zaruri Sawal</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(120deg, #fbc2eb, #a6c1ee);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      width: 350px;
+      animation: fade 1s;
+      z-index: 2;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: none;
+      background: #d63384;
+      color: white;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #b0276b;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    .reply {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #e63950;
+      font-weight: bold;
+      display: none;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h2>Ek sawaal puchu👉🏻👈🏻</h2>
+    <button onclick="nextPage(2)">Kya hai?</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h2>Pyaar se puch !!! </h2>
+    <button onclick="nextPage(3)">Ji puchiye </button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <h2> You feel anything for mee?? </h2>
+    <button onclick="yesLove()">Absolutely yess❤️</button>
+    <button id="noBtn">No 😤</button>
+    <p id="reply3" class="reply"></p>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <h2>Kitna pyaar karti hai? </h2>
+    <button onclick="noLove()">Bilkul nahi (Below avg)🙃</button>
+    <button onclick="showReply('reply4','Bass thoda sa? 👉👈')">Thoda thoda</button>
+    <button onclick="bigLove()">Jitna tu karta haii👉🏻👈🏻</button>
+    <p id="reply4" class="reply"></p>
+  </div>
+
+  <!-- Page 5 -->
+  <div class="page" id="page5">
+    <h2 style="color:#d63384; font-size:26px;">Love you ♾️❤️</h2>
+  </div>
+
+  <script>
+    function nextPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + num).classList.add('active');
+    }
+
+    function yesLove() {
+      document.getElementById('reply3').innerText = "Mujhe pata hi tha 😁";
+      document.getElementById('reply3').style.display = "block";
+      launchConfetti();
+      setTimeout(()=> nextPage(4), 2500);
+    }
+
+    function moveNo() {
+      let btn = document.getElementById('noBtn');
+      let x = Math.floor(Math.random() * (window.innerWidth - 120));
+      let y = Math.floor(Math.random() * (window.innerHeight - 120));
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function noLove() {
+      alert("Acchaaaa below avg, chal waapas jaa!!");
+    }
+
+    function showReply(id, message) {
+      document.getElementById(id).innerText = message;
+      document.getElementById(id).style.display = "block";
+    }
+
+    function bigLove() {
+      document.getElementById('reply4').innerText = "Haayee haayee haaayyeeee 😍";
+      document.getElementById('reply4').style.display = "block";
+      launchConfetti(true);
+      setTimeout(()=> nextPage(5), 3000);
+    }
+
+    function launchConfetti(extra = false) {
+      let amount = extra ? 100 : 50;
+      for (let i = 0; i < amount; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+
+        let colors = ["#ff4d6d", "#ffcc00", "#00c3ff", "#9d4edd", "#38b000"];
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    // --- No Button Events for Desktop + Mobile ---
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', moveNo); // desktop hover
+    noBtn.addEventListener('touchstart', function(e) { // mobile touch
+      e.preventDefault();
+      moveNo();
+    });
+  </script>
+
+</body>
+</html>
